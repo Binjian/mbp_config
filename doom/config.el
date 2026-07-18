@@ -643,3 +643,21 @@ _h_ decrease width    _l_ increase width
   ;; Optional: use a narrower transient menu on smaller frames
   ;; (setq ai-code-menu-layout 'two-columns)
   (global-set-key (kbd "C-c a") #'ai-code-menu))
+
+(use-package! claude-code-ide
+  :bind ("C-c C-'" . claude-code-ide-menu) ; Set your favorite keybinding
+  :config
+  (claude-code-ide-emacs-tools-setup)) ; Optionally enable Emacs MCP tools
+
+(use-package! claude-code
+  :defer t
+  :config
+  ;; Prefer vterm for clearer syntax colors if enabled in init.el
+  (setq claude-code-terminal-backend 'vterm) 
+  
+  ;; Map convenient custom keybindings under Doom's leader key
+  (map! :leader
+        (:prefix-map ("a" . "AI/Claude")
+         :desc "Toggle Claude Code session" "c" #'claude-code-toggle
+         :desc "Start Claude Code session"  "s" #'claude-code-start
+         :desc "Stop Claude Code session"   "k" #'claude-code-stop)))
