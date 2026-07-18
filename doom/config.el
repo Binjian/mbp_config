@@ -103,6 +103,20 @@ _h_ decrease width    _l_ increase width
                                   magit-insert-ignored-files
                                   ))
 
+;; Keep status-buffer commit logs expanded, including newly fetched commits.
+(after! magit
+  (setf (alist-get 'unpushed magit-section-initial-visibility-alist) 'show
+        (alist-get 'unpulled magit-section-initial-visibility-alist) 'show)
+
+  ;; Magit normally restores the previous fold state before consulting the
+  ;; initial-visibility alist.  Override that restored state for commit logs.
+  (defun my-magit-show-commit-log-sections (section)
+    (when (memq (oref section type) '(recent unpulled unpushed))
+      'show))
+
+  (add-hook 'magit-section-set-visibility-hook
+            #'my-magit-show-commit-log-sections -90))
+
 (defun magit-add-current-buffer ()
   "Adds (with force) the file from the current buffer to the git repo"
   (interactive)
