@@ -39,7 +39,8 @@
 (setq use-default-font-for-symbols nil) 
 
 (defun my-cjk-font()
-  (dolist (charset '(kana han cjk-misc hangul kanbun symbol bopomofo))
+  ;; Kanbun is a Unicode block, not a script name in current Emacs.
+  (dolist (charset '(kana han cjk-misc hangul (#x3190 . #x319f) symbol bopomofo))
     (set-fontset-font t charset (font-spec :family "LXGW Wenkai Mono")))
   (dolist (charset '((#x2018 . #x2019)      ;; Curly single quotes "‘’"
                      (#x201c . #x201d)))))  ;; Curly double quotes "“”"
@@ -221,6 +222,11 @@ _h_ decrease width    _l_ increase width
       make-backup-files t)
 
 (setq confirm-kill-emacs nil)
+
+;; Keep vterm's native-module build independent of a stale compiler inherited
+;; by a long-running GUI Emacs (for example, after Homebrew upgrades GCC).
+(setq vterm-module-cmake-args "-DCMAKE_C_COMPILER=/usr/bin/clang")
+
 (let ((alternatives '("doom-emacs-bw-light.svg"
                       "doom-emacs-flugo-slant_out_purple-small.png"
                       "doom-emacs-flugo-slant_out_bw-small.png")))
