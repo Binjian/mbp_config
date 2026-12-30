@@ -222,9 +222,9 @@
   :recipe (:host github :repo "rawleyfowler/tokyo-theme.el")) 
 
 
-(package! claude-code-ide
-  :recipe (:host github :repo "manzaltu/claude-code-ide.el"))
-
-
-(package! claude-code
-  :recipe (:host github :repo "stevemolitor/claude-code.el"))
+;;(package! claude-code-ide
+;;  :recipe (:host github :repo "manzaltu/claude-code-ide.el"))
+;;
+;;
+;;(package! claude-code
+;;  :recipe (:host github :repo "stevemolitor/claude-code.el"))
