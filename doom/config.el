@@ -72,9 +72,9 @@ _h_ decrease width    _l_ increase width
 
   ("q" nil))
 
-(map!
- (:prefix "w"
-  :desc "Hydra resize" :n "SPC" #'doom-window-resize-hydra/body))
+(map! :leader
+      (:prefix "w"
+       :desc "Hydra resize" "SPC" #'doom-window-resize-hydra/body))
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
