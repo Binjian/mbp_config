@@ -134,6 +134,16 @@ _h_ decrease width    _l_ increase width
     (add-to-list 'Info-directory-list info-dir)))
 
 
+;; Use MIT Scheme for Org Babel blocks that omit :scheme.
+(setq geiser-default-implementation 'mit)
+
+(after! geiser-mit
+  ;; MIT Scheme 12.1 fails to compile Geiser's support code via load.scm.
+  (defun my-geiser-mit-args ()
+    "Load Geiser's Scheme support directly from source."
+    (list "--load" (expand-file-name "geiser/emacs.scm" geiser-mit-scheme-dir)))
+  (advice-add 'geiser-mit--parameters :override #'my-geiser-mit-args))
+
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory  (concat (getenv "HOME") "/.org.d"))
@@ -285,39 +295,6 @@ _h_ decrease width    _l_ increase width
   :after org)
 (make-directory (concat (getenv "HOME") "/.org.d/agenda/jira") 'ignore-if-exists)
 ;;(setq jiralib-url "https://jira.newrizon.work/")
-
-;;(setq org-plantuml-jar-path "/d/Programme/plantuml-1.2024.8.jar")
-;;(defun my/pretty-symbols ()
-;;  (setq prettify-symbols-alist
-;;          '(("#+begin_src python" . "🐍")
-;;            ("#+begin_src elisp" . "λ")
-;;            ("#+begin_src jupyter-python" . "🐍")
-;;            ("#+end_src" . "―")
-;;            ("#+results:" . "🔨")
-;;            ("#+RESULTS:" . "🔨"))))
-;;
-(setq ob-mermaid-cli-path "/d/.asdf/shims/mmdc")
-;;
-;;(setq org-excalidraw-directory "/d/05-doc/org/excalidraw")
-
-;;(add-hook 'org-mode-hook 'my/pretty-symbols)
-;;(global-prettify-symbols-mode +1)
-
-(org-babel-do-load-languages
- 'org-babel-load-languages
- '((emacs-lisp . t)
-   (julia .t)
-   (python . t)
-   (latex. t)
-   (ipython . t)
-   (jupyter . t)
-   (mermaid . t)
-   (plantuml . t)
-   (dot . t)
-   (scheme . t)))
-
-;;(org-babel-jupyter-override-src-block "python")
-
 
 
 
