@@ -1,0 +1,24 @@
+{
+    "translators": [
+        {
+            "name": "openailiked",
+            "envs": {
+                "OPENAILIKED_BASE_URL": "https://api.openailiked.com",
+                "OPENAILIKED_API_KEY": "test_api_key",
+                "OPENAILIKED_MODEL": "test_model",
+                "OPENAILIKED_STREAM": "false",
+                "OPENAILIKED_STOP_TOKENS": "",
+                "OPENAILIKED_MAX_TOKENS": -1,
+                "OPENAILIKED_ENABLE_THINKING": null,
+                "OPENAILIKED_AUTO_OCR": "true",
+                "OPENAILIKED_OCR_DPI": "180",
+                "OPENAILIKED_OCR_MIN_TEXT_CHARS": "20",
+                "OPENAILIKED_OCR_IMAGE_COVERAGE": "0.65",
+                "OPENAILIKED_OCR_MODEL": null,
+                "OPENAILIKED_OCR_MIN_VECTOR_ITEMS": "1000",
+                "OPENAILIKED_OCR_TIMEOUT": "120",
+                "OPENAI_TIMEOUT": "8"
+            }
+        }
+    ]
+}
