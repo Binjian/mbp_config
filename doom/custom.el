@@ -5,7 +5,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(ai-code-onboarding-seen t)
- '(org-agenda-files nil))
+ '(org-agenda-files nil)
+ '(safe-local-variable-values '((line-spacing . 2))))
  '(ai-code-onboarding-seen t)
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

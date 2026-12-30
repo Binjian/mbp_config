@@ -216,6 +216,7 @@
   :pin "98b195c7b504adfa767aec9a39506450b6b0828a")
 
 (package! catppuccin-theme)
+(package! sicp)
 
 
 (package! tokyo-theme.el

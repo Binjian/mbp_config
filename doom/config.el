@@ -144,6 +144,21 @@ _h_ decrease width    _l_ increase width
     (list "--load" (expand-file-name "geiser/emacs.scm" geiser-mit-scheme-dir)))
   (advice-add 'geiser-mit--parameters :override #'my-geiser-mit-args))
 
+(defun my-sicp-run-region (beg end)
+  "Run the selected SICP example in a fresh MIT Scheme process."
+  (interactive "r")
+  (shell-command-on-region beg end "mit-scheme --quiet"))
+
+(with-eval-after-load 'info
+  ;; Info reuses the same buffer when switching manuals.
+  (keymap-set Info-mode-map "M-|"
+              '(menu-item "" my-sicp-run-region
+                :filter (lambda (command)
+                          (and (or (evil-visual-state-p) (use-region-p))
+                               (stringp Info-current-file)
+                               (equal (file-name-base Info-current-file) "sicp")
+                               command)))))
+
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory  (concat (getenv "HOME") "/.org.d"))
