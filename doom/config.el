@@ -286,102 +286,6 @@ _h_ decrease width    _l_ increase width
 (make-directory (concat (getenv "HOME") "/.org.d/agenda/jira") 'ignore-if-exists)
 ;;(setq jiralib-url "https://jira.newrizon.work/")
 
-(setq request-log-level 'blather)
-(setq request-message-level 'blather)
-
-;;(use-package! lsp-pyright
-;;  :hook (python-mode . (lambda () (require 'lsp-pyright)))
-;;  :custom
-;;  (lsp-pyright-multi-root nil))
-
-(setq clippy-tip-show-function #'clippy-popup-tip-show)
-;;(use-package! highlight-indent-guides
-;;  :hook 'prog-mode-hook 'highlight-indent-guides-mode)
-
-
-;;(setq exec-path (append exec-path '("/d/miniconda3/bin")))
-;;(setq exec-path (append exec-path '("/dpt/micromamba/bin")))
-;;(setq exec-path (append exec-path '("/dpt/.pyenv/shims/")))
-;; (setq hightlight-indent-guides-method 'fill)
-;;(use-package! lsp-pyright
-;;  :ensure t
-;;  :hook (python-mode . (lambda ()
-;;                         (require 'lsp-pyright)
-;;                         (lsp))))  ; or lsp-deferred
-
-;;(setq lsp-pyright-use-library-code-for-types t) ;; set this to nil if getting too many false positive type errors
-;;(setq lsp-pyright-stub-path (concat (getenv "HOME") "/src/python-type-stubs")) ;; example
-;;(setq poetry-tracking-mode nil)
-;;(setq lsp-enable-file-watchers nil)
-
-                                        ; START TABS CONFIG
-;; Create a variable for our preferred tab width
-(setq custom-tab-width 2)
-
-(setq centaur-tabs-icon-type 'nerd-icons)
-
-;; Two callable functions for enabling/disabling tabs in Emacs
-(defun disable-tabs () (setq indent-tabs-mode nil))
-(defun enable-tabs  ()
-  (local-set-key (kbd "TAB") 'tab-to-tab-stop)
-  (setq indent-tabs-mode t)
-  (setq tab-width custom-tab-width))
-
-;; Hooks to Enable Tabs
-(add-hook 'prog-mode-hook 'enable-tabs)
-;; Hooks to Disable Tabs
-(add-hook 'lisp-mode-hook 'disable-tabs)
-(add-hook 'emacs-lisp-mode-hook 'disable-tabs)
-
-;; Language-Specific Tweaks
-(setq-default python-indent-offset custom-tab-width) ;; Python
-(setq-default js-indent-level custom-tab-width)      ;; Javascript
-;;(setq +python-ipython-repl-args '("-i" "--simple-prompt" "--no-color-info"))
-;;(setq +python-jupyter-repl-args '("--simple-prompt"))
-
-;; Making electric-indent behave sanely
-(setq-default electric-indent-inhibit t)
-;; C indent
-(setq-default c-basic-offset custom-tab-width)
-;; Make the backspace properly erase the tab instead of
-;; removing 1 space at a time.
-(setq backward-delete-char-untabify-method 'hungry)
-
-;; (OPTIONAL) Shift width for evil-mode users
-;; For the vim-like motions of ">>" and "<<".
-(setq-default evil-shift-width custom-tab-width)
-
-;; WARNING: This will change your life
-;; (OPTIONAL) Visualize tabs as a pipe character - "|"
-;; This will also show trailing characters as they are useful to spot.
-(setq whitespace-style '(face tabs tab-mark trailing))
-(custom-set-faces
- '(whitespace-tab ((t (:foreground "#636363")))))
-(setq whitespace-display-mappings
-      '((tab-mark 9 [124 9] [92 9]))) ; 124 is the ascii ID for '\|'
-(global-whitespace-mode) ; Enable whitespace mode everywhere
-                                        ; END TABS CONFIG
-
-(require 'logview) ;; if you want interactive shell support, include:
-(setq doom-themes-neotree-file-icons t)
-
-(setq tramp-default-method "ssh")
-(after! tramp
-  (setenv "SHELL" "/bin/zsh")
-  (setq tramp-shell-prompt-pattern "\\(?:^\\|\\)[^]#$%>\0]*#?[]#$%>].* *\\(\\[[n-9;]*[a-zA-Z] *\\)*")) ;; default + ?
-;; (eval-after-load 'tramp '(setenv "SHELL" "/bin/zsh"))
-
-
-(use-package! focus)
-
-;;(add-to-list 'load-path "~/.emacs.d/impatient-mode")
-(require 'impatient-mode)
-
-(use-package! python-black
-  :demand t
-  :after python
-  :hook (python-mode . python-black-on-save-mode-enable-dwim))
-
 ;;(setq org-plantuml-jar-path "/d/Programme/plantuml-1.2024.8.jar")
 ;;(defun my/pretty-symbols ()
 ;;  (setq prettify-symbols-alist
@@ -391,16 +295,6 @@ _h_ decrease width    _l_ increase width
 ;;            ("#+end_src" . "―")
 ;;            ("#+results:" . "🔨")
 ;;            ("#+RESULTS:" . "🔨"))))
-;;
-(eval-after-load 'js-mode
-  '(add-hook 'js-mode-hook #'add-node-modules-path))
-
-;;(setenv "NODE_PATH"
-;;        (concat
-;;         "/d/programme/node_modules"  ":"
-;;         (getenv "NODE_PATH")
-;;         )
-;;        )
 ;;
 (setq ob-mermaid-cli-path "/d/.asdf/shims/mmdc")
 ;;
@@ -424,34 +318,6 @@ _h_ decrease width    _l_ increase width
 
 ;;(org-babel-jupyter-override-src-block "python")
 
-
-;;(require 'atomic-chrome)
-(atomic-chrome-start-server)
-;;(add-transient-hook! 'after-focus-change-function (atomic-chrome-start-server))
-(setq atomic-chrome-default-major-mode 'markdown-mode)
-(setq atomic-chrome-url-major-mode-alist
-      '(("github\\.com" . gfm-mode)
-        ("stackexchange\\.com" . gfm-mode)
-        ("stackoverflow\\.com" . gfm-mode)
-        ("reddit\\.com" . gfm-mode)
-        ("twitter\\.com" . gfm-mode)
-        ("youtube\\.com" . gfm-mode)
-        ("google\\.com" . gfm-mode)
-        ("newrizon\\.work" . gfm-mode)))
-(setq atomic-chrome-buffer-open-style 'frame)
-(setq atomic-chrome-server-ghost-text-port 4001)
-
-(setq emacs-everywhere-major-mode-function #'org-mode)
-(setq emacs-everywhere-frame-name-format "emacs-everywhere")
-
-;; httpd
-(use-package! simple-httpd
-  :ensure t)
-(setq httpd-port 8080)
-
-
-(use-package! company-box
-  :hook (company-mode . company-box-mode))
 
 ;;;; accept completion from copilot and fallback to company
 ;;(use-package! copilot
@@ -482,16 +348,6 @@ _h_ decrease width    _l_ increase width
 ;;
 ;;  ;; Bind the custom function to <tab> in Evil's insert state
 ;;  (evil-define-key 'insert 'global (kbd "<tab>") 'my/copilot-tab-or-default))
-
-(require 'powerline)
-(powerline-default-theme)
-
-(require 'multi-term)
-(setq multi-term-program "/bin/zsh")
-
-;;(setq lsp-headerline-breadcrumb-mode-hook 'flyspell-mode-off)
-(setq lsp-headerline-breadcrumb-enable-diagnostics nil)
-
 
 ;;(use-package gpt)
 ;;(add-to-list 'load-path "/home/n/.emacs.d/.local/straight/repos/gpt.el")
@@ -554,14 +410,6 @@ _h_ decrease width    _l_ increase width
 ;;(setq org-ai-openai-api-token (getenv "OPENAI_ORG_AI_KEY"))
 ;;(setq package-archives '(("gnu" . "http://elpa.gnu.org/packages/")
 ;;                         ("melpa" . "http://melpa.milkbox.net/packages/"))))
-(push (substitute-in-file-name "path-to-ztree-directory") load-path)
-(require 'ztree)
-(use-package! magit-lfs
-  :ensure t
-  :pin melpa
-  :after magit
-  :config
-  (require 'magit-lfs))
 
 (use-package! ai-code
   :config
