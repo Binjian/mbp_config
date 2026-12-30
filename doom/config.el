@@ -314,46 +314,6 @@ _h_ decrease width    _l_ increase width
 ;;(setq poetry-tracking-mode nil)
 ;;(setq lsp-enable-file-watchers nil)
 
-;;(setq grip-binary-path "/home/is/.local/bin/grip")
-;;(add-hook 'markdown-mode-hook #'grip-mode)
-;;(add-hook 'org-mode-hook #'grip-mode)
-;;(setq grip-url-browser "google-chrome")
-;;(setq grip-update-after-chage nil)
-
-(setq markdown-split-window-direction 'right)
-(setq markdown-enable-wiki-links t
-      markdown-enable-math t
-      markdown-italic-underscore t
-      markdown-asymmetric-header t
-      markdown-make-gfm-checkboxes-buttons t)
-
-'(+markdown-compile-pandoc
-  +markdown-compile-marked
-  +markdown-compile-markdown
-  +markdown-compile-multimarkdown)
-
-(use-package markdown-mode
-  :ensure t
-  :mode ("README\\.md\\'" . gfm-mode)
-  :init (setq markdown-command "multimarkdown"))
-
-(use-package! pdf-tools
-  :config
-  (setq-default pdf-view-display-size 'fit-width)
-  (define-key pdf-view-mode-map (kbd "C-s") 'isearch-forward)
-  :custom
-  (pdf-annot-activate-created-annotations t "automatically annotate highlights"))
-
-(setq pdf-view-use-scaling t
-      pdf-view-use-imagemagick nil)
-
-(setq TeX-view-program-selection '((output-pdf "PDF Tools"))
-      TeX-view-program-list '(("PDF Tools" TeX-pdf-tools-sync-view))
-      TeX-source-correlate-start-server t)
-
-(add-hook 'TeX-after-compilation-finished-functions
-          #'TeX-revert-document-buffer)
-
                                         ; START TABS CONFIG
 ;; Create a variable for our preferred tab width
 (setq custom-tab-width 2)
@@ -465,18 +425,6 @@ _h_ decrease width    _l_ increase width
 ;;(org-babel-jupyter-override-src-block "python")
 
 
-(with-eval-after-load 'ox-latex
-  (add-to-list 'org-latex-classes
-               '("ctexart" "\\documentclass[11pt]{ctexart}"
-                 ("\\section{%s}" . "\\section*{%s}")
-                 ("\\subsection{%s}" . "\\subsection*{%s}")
-                 ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-                 ("\\paragraph{%s}" . "\\paragraph*{%s}")
-                 ("\\subparagraph{%s}" . "\\subparagraph*{%s}"))))
-;;(setq org-latex-default-class "ctexart")
-;;(setq org-latex-compiler "xelatex"))
-(setq org-element-use-cache t)
-
 ;;(require 'atomic-chrome)
 (atomic-chrome-start-server)
 ;;(add-transient-hook! 'after-focus-change-function (atomic-chrome-start-server))
@@ -544,34 +492,6 @@ _h_ decrease width    _l_ increase width
 ;;(setq lsp-headerline-breadcrumb-mode-hook 'flyspell-mode-off)
 (setq lsp-headerline-breadcrumb-enable-diagnostics nil)
 
-
-(after! org-download
-  (setq org-download-method 'directory
-        org-download-image-dir (concat (getenv "HOME") "/.org.d/mode/img")
-        org-download-image-org-width 300
-        org-download-heading-lvl 1))
-
-;; youtube video embedding
-(defvar yt-iframe-format
-  ;; You may want to change your width and height.
-  (concat "<iframe width=\"440\""
-          " height=\"335\""
-          " src=\"https://www.youtube.com/embed/%s\""
-          " frameborder=\"0\""
-          " allowfullscreen>%s</iframe>"))
-
-(org-add-link-type
- "yt"
- (lambda (handle)
-   (browse-url
-    (concat "https://www.youtube.com/embed/"
-            handle)))
- (lambda (path desc backend)
-   (cl-case backend
-     (html (format yt-iframe-format
-                   path (or desc "")))
-     (latex (format "\href{%s}{%s}"
-                    path (or desc "video"))))))
 
 ;;(use-package gpt)
 ;;(add-to-list 'load-path "/home/n/.emacs.d/.local/straight/repos/gpt.el")
