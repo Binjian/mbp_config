@@ -325,3 +325,42 @@ _h_ decrease width    _l_ increase width
   :bind ("C-c a" . ai-code-menu)
   :config
   (ai-code-set-backend 'codex))
+
+;; Show offline Chinese definitions when hovering over English words.
+(load! "hover-zh")
+(hover-zh-mode 1)
+
+(use-package! gt
+  :commands gt-translate
+  :init
+  (map! :v "C-c t" #'gt-translate)
+  :config
+  ;; GT overlays share the source buffer's wrapping settings.
+  (defvar-local my-gt-wrap-state nil)
+  (defvar-local my-gt-overlays nil)
+
+  (defun my-gt-restore-wrapping ()
+    (unless (seq-some #'overlay-buffer my-gt-overlays)
+      (remove-hook 'post-command-hook #'my-gt-restore-wrapping t)
+      (buffer-local-restore-state my-gt-wrap-state)
+      (setq my-gt-wrap-state nil
+            my-gt-overlays nil)))
+
+  (defun my-gt-wrap-results (translator)
+    (with-current-buffer (car (oref translator bounds))
+      (save-restriction
+        (widen)
+        (setq my-gt-overlays (gt-overlay-render-get-overlays (point-min) (point-max))))
+      (unless my-gt-wrap-state
+        (setq my-gt-wrap-state
+              (buffer-local-set-state truncate-lines nil
+                                      truncate-partial-width-windows nil
+                                      word-wrap t
+                                      word-wrap-by-category t))
+        (add-hook 'post-command-hook #'my-gt-restore-wrapping nil t))))
+
+  (setq gt-langs '(en zh)
+        gt-default-translator
+        (gt-translator
+         :engines (gt-bing-engine)
+         :render (gt-overlay-render :then #'my-gt-wrap-results))))
