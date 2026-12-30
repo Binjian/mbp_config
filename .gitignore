@@ -8,3 +8,19 @@
 /zathura/
 .DS_Store
 byobu/.ssh-agent
+
+# Local SDK environment, account data and CLI metadata
+/gcloud/
+/configstore/update-notifier-@github/copilot.json
+/uv/uv-receipt.json
+/vllm/usage_stats.json
+
+# Editor prompt history, project cache and local backup
+/.ai.code.files/.ai.code.prompt.org
+/.projectile-cache.eld
+/doom/config.el.before-startup-fix
+
+# Session state, recent paths and temporary files
+/ParaView/ParaView.ini
+/htop/htop_history
+/htop/htoprc.tmp.*
