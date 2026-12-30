@@ -83,29 +83,14 @@ _h_ decrease width    _l_ increase width
 
 (setq persp-emacsclient-init-frame-behaviour-override "main")
 
-;; Command to list ignored files:
-;; $ git ls-files --others --ignored --exclude-standard --directory
-(defun magit-ignored-files ()
-  (magit-git-items "ls-files" "--others" "--ignored" "--exclude-standard" "-z" "--directory"))
-
-(defun magit-insert-ignored-files ()
-  (-when-let (files (magit-ignored-files))
-    (magit-insert-section (ignored)
-      (magit-insert-heading "Ignored files:")
-      (magit-insert-un/tracked-files-1 files nil)
-      (insert ?\n))))
-
-(setq magit-status-headers-hook '(magit-insert-error-header
-                                  magit-insert-diff-filter-header
-                                  magit-insert-head-branch-header
-                                  magit-insert-upstream-branch-header
-                                  magit-insert-push-branch-header
-                                  magit-insert-tags-header
-                                  magit-insert-ignored-files
-                                  ))
-
-;; Keep status-buffer commit logs expanded, including newly fetched commits.
 (after! magit
+  ;; Give ignored files their own collapsible section after staged changes.
+  (remove-hook 'magit-status-headers-hook #'magit-insert-ignored-files)
+  (magit-add-section-hook 'magit-status-sections-hook #'magit-insert-ignored-files
+                          #'magit-insert-staged-changes t)
+  (setf (alist-get 'ignored magit-section-initial-visibility-alist) 'show)
+
+  ;; Keep status-buffer commit logs expanded, including newly fetched commits.
   (setf (alist-get 'unpushed magit-section-initial-visibility-alist) 'show
         (alist-get 'unpulled magit-section-initial-visibility-alist) 'show)
 
